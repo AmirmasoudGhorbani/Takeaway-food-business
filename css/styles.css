@@ -889,6 +889,9 @@ ul {
   font-weight: 600;
   line-height: 1.4;
 }
+.holiday-notice__greeting {
+  display: block;
+}
 .holiday-notice strong {
   display: block;
   font-size: 1.05rem;

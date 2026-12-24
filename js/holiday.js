@@ -2,7 +2,8 @@
    KEBAB STATION KUMEU — Holiday closing notice
    Shows from data-show-from until the last closed day ends, by the date in
    Auckland, whatever timezone the visitor's device is set to. On the closed
-   days it also hides the "Open today" line.
+   days it also hides the "Open today" line. The Christmas decorations
+   (css/christmas.css) are only downloaded while the notice is showing.
    ======================================== */
 
 (function () {
@@ -31,10 +32,21 @@
     return parts.year + '-' + parts.month + '-' + parts.day;
   }
 
+  function decorate(on) {
+    document.documentElement.classList.toggle('is-christmas', on);
+    if (!on || document.getElementById('christmas-css')) return;
+    var link = document.createElement('link');
+    link.id = 'christmas-css';
+    link.rel = 'stylesheet';
+    link.href = 'css/christmas.css';
+    document.head.appendChild(link);
+  }
+
   function update() {
     var today = todayInAuckland();
     var show = today >= notice.dataset.showFrom && today <= lastDay;
     notice.hidden = !show;
+    decorate(show);
     if (detail) detail.hidden = !show;
     if (status) status.hidden = closed.indexOf(today) !== -1;
   }
