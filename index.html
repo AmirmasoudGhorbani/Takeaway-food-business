@@ -67,7 +67,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=holiday-1" />
 
     <!-- Structured data for search engines (Google rich results: hours, price range, map).
        "sameAs" (social profile links) is omitted: the business has no social
@@ -103,6 +103,13 @@
           ],
           "opens": "10:30",
           "closes": "21:30"
+        },
+        "specialOpeningHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "validFrom": "2026-12-25",
+          "validThrough": "2026-12-26",
+          "opens": "00:00",
+          "closes": "00:00"
         }
       }
     </script>
@@ -249,7 +256,19 @@
 
         <div class="hero__inner container">
           <div class="hero__copy">
-            <div class="hero__status fade-up">
+            <!-- Holiday notice: js/holiday.js shows and removes it by the
+                 date in Auckland. Closed dates live on this element only. -->
+            <p
+              class="holiday-notice"
+              data-holiday
+              data-closed="2026-12-25 2026-12-26"
+              data-show-from="2026-12-24"
+              hidden
+            >
+              <strong>Closed Christmas Day and Boxing Day</strong>
+              Open again Sunday 27 December, 10:30am
+            </p>
+            <div class="hero__status fade-up" id="hero-status">
               <span class="hero__status-dot" aria-hidden="true"></span>
               Open today &middot; 10:30am&ndash;9:30pm
             </div>
@@ -2890,6 +2909,9 @@
                     <div class="find-us__detail-value">
                       Every day &middot; 10:30am&ndash;9:30pm
                     </div>
+                    <div class="find-us__holiday" data-holiday-detail hidden>
+                      Closed Friday 25 and Saturday 26 December
+                    </div>
                   </div>
                 </div>
                 <div class="find-us__detail">
@@ -3031,6 +3053,7 @@
     </button>
 
 
+    <script src="js/holiday.js"></script>
     <script type="module" src="js/main.js"></script>
     <script src="js/hero-debug.js?v=6a77084"></script>
     <script src="js/hero.js?v=6a77084"></script>

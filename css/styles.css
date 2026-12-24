@@ -877,6 +877,43 @@ ul {
   margin-bottom: 1.6rem;
 }
 
+/* Holiday closing notice (shown by js/holiday.js) */
+.holiday-notice {
+  width: fit-content;
+  margin-bottom: 1.2rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--gold);
+  color: #14100e;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.holiday-notice strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+@media (max-width: 380px) {
+  .holiday-notice {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  .holiday-notice strong {
+    font-size: 0.92rem;
+  }
+}
+.find-us__holiday {
+  margin-top: 0.25rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+.holiday-notice[hidden],
+.hero__status[hidden],
+.find-us__holiday[hidden] {
+  display: none;
+}
+
 .hero__status-dot {
   width: 8px;
   height: 8px;
@@ -3471,7 +3508,8 @@ ul {
   .hero__actions {
     justify-content: center;
   }
-  .hero__status {
+  .hero__status,
+  .holiday-notice {
     margin-left: auto;
     margin-right: auto;
   }
