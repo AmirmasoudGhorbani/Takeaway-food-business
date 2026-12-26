@@ -67,7 +67,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/styles.css?v=holiday-1" />
+    <link rel="stylesheet" href="css/styles.css?v=2026-12-27" />
 
     <!-- Structured data for search engines (Google rich results: hours, price range, map).
        "sameAs" (social profile links) is omitted: the business has no social
@@ -103,13 +103,6 @@
           ],
           "opens": "10:30",
           "closes": "21:30"
-        },
-        "specialOpeningHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "validFrom": "2026-12-25",
-          "validThrough": "2026-12-26",
-          "opens": "00:00",
-          "closes": "00:00"
         }
       }
     </script>
@@ -228,7 +221,6 @@
            through — without it, one scroll gesture covers the whole clip. -->
       <div class="hero-scroll-track" id="hero-scroll-track">
       <section class="hero" id="hero">
-        <div class="xmas-lights" aria-hidden="true"></div>
         <div class="hero__visual fade-up fade-up--d1" aria-hidden="true">
           <!-- js/hero.js picks the file: portrait phones/tablets only ever
                see a ~540px-wide slice of the 1280px frame (see the mobile
@@ -257,20 +249,7 @@
 
         <div class="hero__inner container">
           <div class="hero__copy">
-            <!-- Holiday notice: js/holiday.js shows and removes it by the
-                 date in Auckland. Closed dates live on this element only. -->
-            <p
-              class="holiday-notice"
-              data-holiday
-              data-closed="2026-12-25 2026-12-26"
-              data-show-from="2026-12-24"
-              hidden
-            >
-              <span class="holiday-notice__greeting">Merry Christmas!</span>
-              <strong>Closed Christmas Day and Boxing Day</strong>
-              Open again Sunday 27 December, 10:30am
-            </p>
-            <div class="hero__status fade-up" id="hero-status">
+            <div class="hero__status fade-up">
               <span class="hero__status-dot" aria-hidden="true"></span>
               Open today &middot; 10:30am&ndash;9:30pm
             </div>
@@ -2911,9 +2890,6 @@
                     <div class="find-us__detail-value">
                       Every day &middot; 10:30am&ndash;9:30pm
                     </div>
-                    <div class="find-us__holiday" data-holiday-detail hidden>
-                      Closed Friday 25 and Saturday 26 December
-                    </div>
                   </div>
                 </div>
                 <div class="find-us__detail">
@@ -3055,7 +3031,6 @@
     </button>
 
 
-    <script src="js/holiday.js"></script>
     <script type="module" src="js/main.js"></script>
     <script src="js/hero-debug.js?v=6a77084"></script>
     <script src="js/hero.js?v=6a77084"></script>
