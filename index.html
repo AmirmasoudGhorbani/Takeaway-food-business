@@ -67,7 +67,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/styles.css?v=new-year-1" />
+    <link rel="stylesheet" href="css/styles.css?v=new-year-2" />
 
     <!-- Structured data for search engines (Google rich results: hours, price range, map).
        "sameAs" (social profile links) is omitted: the business has no social
@@ -103,6 +103,13 @@
           ],
           "opens": "10:30",
           "closes": "21:30"
+        },
+        "specialOpeningHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "validFrom": "2027-01-01",
+          "validThrough": "2027-01-02",
+          "opens": "00:00",
+          "closes": "00:00"
         }
       }
     </script>
@@ -260,10 +267,25 @@
             >
               Happy New Year!
             </p>
-            <div class="hero__status fade-up">
+            <div class="hero__status fade-up" data-holiday-open>
               <span class="hero__status-dot" aria-hidden="true"></span>
               Open today &middot; 10:30am&ndash;9:30pm
             </div>
+            <!-- Holiday closing: js/holiday.js swaps these in and out by the
+                 date in Auckland. Closed dates live on this element only. -->
+            <div
+              class="hero__status hero__status--closed"
+              data-holiday
+              data-closed="2027-01-01 2027-01-02"
+              data-show-from="2026-12-28"
+              hidden
+            >
+              <span class="hero__status-dot" aria-hidden="true"></span>
+              Closed today &middot; Open again Sunday 3 January
+            </div>
+            <p class="hero__closing" data-holiday-notice hidden>
+              Closed Friday 1 and Saturday 2 January
+            </p>
             <h1 class="hero__title">
               <span>Carved</span>
               <span
@@ -2901,6 +2923,9 @@
                     <div class="find-us__detail-value">
                       Every day &middot; 10:30am&ndash;9:30pm
                     </div>
+                    <div class="find-us__holiday" data-holiday-notice hidden>
+                      Closed Friday 1 and Saturday 2 January
+                    </div>
                   </div>
                 </div>
                 <div class="find-us__detail">
@@ -3042,7 +3067,8 @@
     </button>
 
 
-    <script src="js/new-year.js"></script>
+    <script src="js/holiday.js"></script>
+    <script src="js/new-year.js?v=2"></script>
     <script type="module" src="js/main.js"></script>
     <script src="js/hero-debug.js?v=6a77084"></script>
     <script src="js/hero.js?v=6a77084"></script>

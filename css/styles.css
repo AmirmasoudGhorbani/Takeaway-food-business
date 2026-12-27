@@ -877,15 +877,38 @@ ul {
   margin-bottom: 1.6rem;
 }
 
+/* New Year greeting: js/new-year.js writes it with a sparkler inside this box,
+   the text itself stays for screen readers and search engines */
 .hero__greeting {
-  margin-bottom: 0.9rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  width: min(100%, 500px);
+  aspect-ratio: 233 / 38;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  color: transparent;
+}
+
+/* Holiday closing (js/holiday.js) */
+.hero__status--closed .hero__status-dot {
+  background: var(--ember);
+  box-shadow: 0 0 10px var(--ember);
+}
+.hero__status--closed {
+  color: var(--text-cream);
+}
+.hero__closing {
+  margin: -0.9rem 0 1.4rem;
   font-weight: 700;
-  line-height: 1.2;
   color: var(--gold);
 }
-.hero__greeting[hidden] {
+.find-us__holiday {
+  margin-top: 0.25rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.hero__greeting[hidden],
+.hero__status[hidden],
+.hero__closing[hidden],
+.find-us__holiday[hidden] {
   display: none;
 }
 
@@ -3483,7 +3506,8 @@ ul {
   .hero__actions {
     justify-content: center;
   }
-  .hero__status {
+  .hero__status,
+  .hero__greeting {
     margin-left: auto;
     margin-right: auto;
   }
@@ -3540,6 +3564,24 @@ ul {
 @media (max-width: 768px) {
   .hero__title {
     font-size: clamp(2.3rem, 11vw, 3.2rem);
+  }
+  /* The greeting and the closing line need room: tighten the rest so
+     "Call to Order" stays on the first screen */
+  .is-new-year .hero__title,
+  .is-holiday .hero__title {
+    margin-bottom: 1rem;
+    font-size: clamp(2.1rem, 10vw, 3rem);
+  }
+  .is-new-year .hero__status,
+  .is-holiday .hero__status {
+    margin-bottom: 1.2rem;
+  }
+  .is-holiday .hero__closing {
+    margin: -0.7rem 0 1rem;
+  }
+  .is-new-year .hero__subtitle,
+  .is-holiday .hero__subtitle {
+    margin-bottom: 1.4rem;
   }
   .hero__actions {
     flex-direction: column;
