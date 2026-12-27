@@ -2,7 +2,7 @@
    KEBAB STATION KUMEU — New Year theme
    A sparkler writes "Happy New Year" above the headline, then golden
    fireworks open behind the text, and the logo wears a party hat. Shows
-   between data-show-from and data-show-until by the date in Auckland, then
+   from data-show-from until data-show-until by the clock in Auckland, then
    clears itself. The stylesheet and the canvas only load while it is on.
    ======================================== */
 
@@ -45,19 +45,23 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var sky = null;
 
-  function todayInAuckland() {
+  // "2026-12-31T23:00", the same shape as data-show-from and data-show-until
+  function nowInAuckland() {
     var parts = {};
     new Intl.DateTimeFormat('en-NZ', {
       timeZone: 'Pacific/Auckland',
       year: 'numeric',
       month: '2-digit',
-      day: '2-digit'
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
     })
       .formatToParts(new Date())
       .forEach(function (part) {
         parts[part.type] = part.value;
       });
-    return parts.year + '-' + parts.month + '-' + parts.day;
+    return parts.year + '-' + parts.month + '-' + parts.day + 'T' + parts.hour + ':' + parts.minute;
   }
 
   function between(min, max) {
@@ -438,8 +442,8 @@
   }
 
   function isOn() {
-    var today = todayInAuckland();
-    return today >= greeting.dataset.showFrom && today <= greeting.dataset.showUntil;
+    var now = nowInAuckland();
+    return now >= greeting.dataset.showFrom && now < greeting.dataset.showUntil;
   }
 
   function update() {
