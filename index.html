@@ -67,7 +67,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/styles.css?v=2026-12-27" />
+    <link rel="stylesheet" href="css/styles.css?v=new-year-1" />
 
     <!-- Structured data for search engines (Google rich results: hours, price range, map).
        "sameAs" (social profile links) is omitted: the business has no social
@@ -249,6 +249,17 @@
 
         <div class="hero__inner container">
           <div class="hero__copy">
+            <!-- New Year greeting: js/new-year.js shows and removes it by
+                 the date in Auckland. -->
+            <p
+              class="hero__greeting"
+              data-new-year
+              data-show-from="2026-12-31"
+              data-show-until="2027-01-02"
+              hidden
+            >
+              Happy New Year!
+            </p>
             <div class="hero__status fade-up">
               <span class="hero__status-dot" aria-hidden="true"></span>
               Open today &middot; 10:30am&ndash;9:30pm
@@ -3031,6 +3042,7 @@
     </button>
 
 
+    <script src="js/new-year.js"></script>
     <script type="module" src="js/main.js"></script>
     <script src="js/hero-debug.js?v=6a77084"></script>
     <script src="js/hero.js?v=6a77084"></script>
